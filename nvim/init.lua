@@ -50,7 +50,7 @@ vim.lsp.config("gdscript", {
 })
 vim.lsp.enable("gdscript")
 
--- Rescan .gd source files (requires the rescan godit editor pluggin)
+-- Rescan .gd source files (requires the rescan Godot editor pluggin)
 vim.api.nvim_create_autocmd("BufWritePost", {
   pattern = "*.gd",
   callback = function()

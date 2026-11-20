@@ -21,12 +21,18 @@ if [ -d ~/.bashrc.d ]; then
 fi
 unset rc
 
-export PATH="$PATH:$(go env GOPATH)/bin"
-
 export EDITOR=/usr/bin/nvim
 export FZF_DEFAULT_OPTS="--preview 'bat --color=always {}'"
 export FZF_DEFAULT_COMMAND="fd --type f"
+
+# godot
 export GODOT_BIN=$HOME/.local/bin/godot
+
+# go
+export PATH="$PATH:$(go env GOPATH)/bin"
+
+# csharp
+export PATH="$PATH:$HOME/.dotnet/tools"
 
 alias vim=nvim
 alias cdd="cd $HOME/Desktop"

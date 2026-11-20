@@ -34,7 +34,7 @@ set $menu $rofi_cmd -show combi -combi-modes drun#run -modes combi
 #output * bg /usr/share/backgrounds/default.jxl fill
 output * bg #f3ead3 solid_color
 default_border none
-#default_floating_border none
+default_floating_border normal
 #
 # Example configuration:
 #
