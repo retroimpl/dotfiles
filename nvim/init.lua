@@ -41,24 +41,6 @@ vim.keymap.set("n", "<leader>fk", builtin.keymaps, { desc = "Telescope Keymaps" 
 vim.keymap.set("n", "<leader>fd", builtin.diagnostics, { desc = "Telescope Diagnostics" })
 
 ------------------------------------------------------------
--- Godot, GDScript
-------------------------------------------------------------
-vim.lsp.config("gdscript", {
-  cmd = vim.lsp.rpc.connect("127.0.0.1", 6005),
-  filetypes = { "gdscript" },
-  root_markers = { "project.godot", ".git" },
-})
-vim.lsp.enable("gdscript")
-
--- Rescan .gd source files (requires the rescan Godot editor pluggin)
-vim.api.nvim_create_autocmd("BufWritePost", {
-  pattern = "*.gd",
-  callback = function()
-    vim.fn.system("touch " .. vim.fn.getcwd() .. "/.rescan")
-  end,
-})
-
-------------------------------------------------------------
 -- LSP
 ------------------------------------------------------------
 -- LSP keymaps, set only when a server attaches
@@ -75,6 +57,34 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("<leader>fw", builtin.lsp_dynamic_workspace_symbols, "LSP Workspace symbols")
     -- Neovim defaults: K (hover), grn (rename), gra (code action),
     -- grr (references), gO (document symbols)
+  end,
+})
+
+------------------------------------------------------------
+-- Go
+------------------------------------------------------------
+vim.lsp.config("gopls", {
+  cmd = { "gopls" },
+  filetypes = { "go", "gomod", "gowork", "gotmpl" },
+  root_markers = { "go.work", "go.mod", ".git" },
+})
+vim.lsp.enable("gopls")
+
+------------------------------------------------------------
+-- Godot, GDScript
+------------------------------------------------------------
+vim.lsp.config("gdscript", {
+  cmd = vim.lsp.rpc.connect("127.0.0.1", 6005),
+  filetypes = { "gdscript" },
+  root_markers = { "project.godot", ".git" },
+})
+vim.lsp.enable("gdscript")
+
+-- Rescan .gd source files (requires the rescan Godot editor pluggin)
+vim.api.nvim_create_autocmd("BufWritePost", {
+  pattern = "*.gd",
+  callback = function()
+    vim.fn.system("touch " .. vim.fn.getcwd() .. "/.rescan")
   end,
 })
 

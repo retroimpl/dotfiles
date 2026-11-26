@@ -31,9 +31,6 @@ export GODOT_BIN=$HOME/.local/bin/godot
 # go
 export PATH="$PATH:$(go env GOPATH)/bin"
 
-# csharp
-export PATH="$PATH:$HOME/.dotnet/tools"
-
 alias vim=nvim
 alias cdd="cd $HOME/Desktop"
 alias cdg="cd $HOME/Goinfre"
